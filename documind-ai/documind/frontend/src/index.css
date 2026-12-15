@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-deep-500; outline-style: solid; }
+  ::selection { background: #FFE58A; }
+}
+
+@layer components {
+  /* highlighter-pen effect used for extracted values and search hits */
+  .marker {
+    background-image: linear-gradient(transparent 52%, theme('colors.mark.DEFAULT') 52%, theme('colors.mark.DEFAULT') 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 .12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .marker-sweep {
+    background-size: 0% 100%;
+    animation: sweep .7s ease-out forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .panel { @apply rounded-xl border border-rule bg-white; }
+}
+
+@keyframes sweep { to { background-size: 100% 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
